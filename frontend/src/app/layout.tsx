@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Pixelify_Sans } from "next/font/google";
 import { SiteNavigation } from "@/components/site-navigation";
+import { profile } from "@/data/profile";
+import { SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -26,7 +28,27 @@ const pixelifySans = Pixelify_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SWAPNIL.EXE — Swapnil Mukherjee",
+  metadataBase: SITE_URL,
+  title: {
+    default: "SWAPNIL.EXE — Swapnil Mukherjee",
+    template: "%s | Swapnil Mukherjee",
+  },
+  description: profile.shortIntroduction,
+  openGraph: {
+    title: "SWAPNIL.EXE — Swapnil Mukherjee",
+    description: profile.shortIntroduction,
+    url: "/",
+    siteName: "SWAPNIL.EXE",
+    locale: "en_US",
+    type: "website",
+    images: [SOCIAL_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SWAPNIL.EXE — Swapnil Mukherjee",
+    description: profile.shortIntroduction,
+    images: [SOCIAL_IMAGE.url],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -9,12 +9,14 @@ import { projects } from "@/data/projects";
 import { resume } from "@/data/resume";
 import { skills } from "@/data/skills";
 import type { SkillCategory } from "@/data/types";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Journal | SWAPNIL.EXE",
+export const metadata: Metadata = createPageMetadata({
+  title: "Journal",
   description:
     "Professional directory for Swapnil Mukherjee: profile, education, skills, projects, contact and resume.",
-};
+  canonicalPath: "/journal",
+});
 
 const skillGroups: readonly {
   category: SkillCategory;

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { SkillCategory } from "@/data/types";
 import { skills } from "@/data/skills";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Skills | SWAPNIL.EXE",
+export const metadata: Metadata = createPageMetadata({
+  title: "Skills",
   description: "Technical skills and tools used in software engineering projects.",
-};
+  canonicalPath: "/skills",
+});
 
 const skillGroups: readonly {
   category: SkillCategory;

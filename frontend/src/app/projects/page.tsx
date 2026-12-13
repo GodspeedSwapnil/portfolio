@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projects | SWAPNIL.EXE",
+export const metadata: Metadata = createPageMetadata({
+  title: "Projects",
   description: "Software engineering projects by Swapnil Mukherjee.",
-};
+  canonicalPath: "/projects",
+});
 
 function formatStatus(status: (typeof projects)[number]["status"]) {
   return status === "in-progress"

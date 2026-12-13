@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
+import { createPageMetadata } from "@/lib/seo";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -17,14 +18,19 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   if (!project) {
     return {
-      title: "Project Not Found | SWAPNIL.EXE",
+      title: "Project Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
-  return {
-    title: `${project.name} | SWAPNIL.EXE`,
+  return createPageMetadata({
+    title: project.name,
     description: project.shortSummary,
-  };
+    canonicalPath: `/projects/${project.slug}`,
+  });
 }
 
 function formatStatus(status: (typeof projects)[number]["status"]) {

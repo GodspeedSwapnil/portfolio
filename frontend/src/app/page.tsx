@@ -4,8 +4,9 @@ import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "SWAPNIL.EXE — Swapnil Mukherjee",
-  description: profile.shortIntroduction,
+  alternates: {
+    canonical: "/",
+  },
 };
 
 const destinations = [

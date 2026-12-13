@@ -3,11 +3,13 @@ import { existsSync } from "node:fs";
 import Link from "next/link";
 import { join } from "node:path";
 import { resume } from "@/data/resume";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Resume | SWAPNIL.EXE",
+export const metadata: Metadata = createPageMetadata({
+  title: "Resume",
   description: "View or download Swapnil Mukherjee's resume.",
-};
+  canonicalPath: "/resume",
+});
 
 export default function ResumePage() {
   const resumeAvailable =

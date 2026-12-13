@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contact } from "@/data/contact";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact | SWAPNIL.EXE",
+export const metadata: Metadata = createPageMetadata({
+  title: "Contact",
   description: "Contact Swapnil Mukherjee.",
-};
+  canonicalPath: "/contact",
+});
 
 export default function ContactPage() {
   return (

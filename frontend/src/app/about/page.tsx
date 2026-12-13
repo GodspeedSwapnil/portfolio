@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { education } from "@/data/education";
 import { profile } from "@/data/profile";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About | SWAPNIL.EXE",
+export const metadata: Metadata = createPageMetadata({
+  title: "About",
   description: "Profile, education and professional interests for Swapnil Mukherjee.",
-};
+  canonicalPath: "/about",
+});
 
 export default function AboutPage() {
   const currentEducation = education[0];
